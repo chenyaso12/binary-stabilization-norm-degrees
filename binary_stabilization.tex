@@ -1,0 +1,872 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathcal N}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Nm}{\operatorname{Norm}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\title{Sharp binary stabilization of norm degrees\\in split polynomial orders}
+\author{Pengcheng Chen}\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $d\ge3$ and let $a_1,\ldots,a_d$ be distinct complex
+polynomials with at least one nonconstant difference.
+For the order defined by $1+\prod_{i=1}^d(X-a_i(S))$ we study norm
+degrees after a polynomial substitution $S=P(T)$ of degree $m\ge2$.
+We require coprime power-basis coordinates and exclude elements of
+the original order. When do the first two coordinates realize
+every degree attained in the full basis? Uniformly over the
+$a_i$ and $P$, the least eventual threshold for $m$ is $2$ for
+cubics and $(d-2)^2$ for $d\ge4$, except that it is $5$ for
+quartics and $18$ for sextics. We classify the last failures,
+determine every missing degree for $2m\ge(d-1)(d-2)$ and treat
+all quartics. Every missing degree in these ranges has a quadratic
+representative. Equality at one substitution degree can fail at
+the next. The proof combines interpolation with a classification
+of cuts of weight at most one above the minimum row sum.
+
+\end{abstract}
+\noindent{\small \textit{2020 Mathematics Subject Classification.}
+Primary 11D57. Secondary 11R58.\\
+\textit{Keywords.} Norm forms, polynomial substitution,
+Thue equations, function fields, chip-firing.}
+
+\section{The question and the threshold}
+A binary norm form can leave gaps among polynomial degrees.
+Allowing higher powers of a generator gives more choices of
+representative, but how long can the extra coordinates fill such
+gaps as the substitution degree grows? In degree six, for instance,
+two coordinates suffice for every configuration at $m=16$.
+At $m=17$ a third coordinate can be needed to realize degree $70$.
+From $m=18$ onwards the two spectra always agree.
+
+Take $d\ge3$, distinct $a_1,\ldots,a_d\in\C[S]$ with at least
+one nonconstant difference, and $P\in\C[T]$ of degree $m\ge2$.
+Write
+\[
+ f(S,X)=1+\prod_{i=1}^d(X-a_i(S)),\quad S=P(T),\quad f(S,\beta)=0,
+ \qquad A_0=\C[S,\beta]\subset A=\C[T,\beta].
+\]
+We call the $a_i$ the centers and such data admissible. We identify
+$\C[S]$ with $\C[P(T)]$. The defining polynomial is irreducible
+over both rational function fields, as verified in
+Section~\ref{basic}. We work in the indicated orders even when
+they are not integrally closed.
+An element of $A$ is \emph{primitive} if its polynomial coordinates
+in $1,\beta,\ldots,\beta^{d-1}$ have gcd one. It is \emph{new} if
+it is outside $A_0$. Write
+$N(u)=\deg_T\Nm_{\C(T,\beta)/\C(T)}(u)$.
+For $2\le\ell\le d$ put
+\[
+ \N_\ell=\left\{N(u):
+ u=\sum_{j=0}^{\ell-1} p_j(T)\beta^j,\quad
+ p_j\in\C[T],\quad u\ \text{primitive and new}\right\}.
+\]
+The binary spectrum $\N_2$ comes from the identity
+\[
+ \Nm(X-\beta Y)=\prod_{i=1}^d\bigl(X-a_i(P(T))Y\bigr)+Y^d.
+\]
+Here $X,Y\in\C[T]$ are coprime and at least one lies outside
+$\C[P(T)]$. Write
+$\mathcal D=\N_d\setminus\N_2$ for the degrees missed by binary
+representatives. Equality of spectra asks only for a representative
+of the same norm degree. It does not prescribe the norm polynomial
+or the unit orbit of the representative. Gaps common to both
+spectra are immaterial.
+
+Define $M(d)$ to be the least integer $M\ge2$ such that
+$\mathcal D=\varnothing$ for every choice of centers and every
+$P$ with $m\ge M$. For $i\ne j$ let
+$w_{ij}=\deg_S(a_i-a_j)$ and put $w_{ii}=0$.
+Vertices at distance zero form \emph{zero classes}.
+In the table, a list of sizes specifies all the zero classes,
+with distance one between different classes.
+
+\begin{theorem}\label{main}
+We have $M(3)=2$. For $d\ge4$ the table gives the exact threshold.
+For every admissible choice of centers and every $P$ of degree
+$m=M(d)-1$ in these rows, $\mathcal D$ is nonempty if and only if
+the distances have the indicated form, up to relabeling. In that
+case the last column gives the entire difference set.
+\[
+\begin{array}{c|c|c|c}
+ d&M(d)&\text{zero class sizes at the last failure}&
+       \mathcal D\text{ there}\\ \hline
+ 4&5&2,2&\{13\}\\
+ 6&18&3,3&\{70\}\\
+ 5\text{ or }d\ge7&(d-2)^2&d-1,1&\{2m+d-2\}
+\end{array}
+\]
+In each case the unique missing degree belongs to $\N_3$.
+Centers in $\Z[S]$ and $P=T^m$ suffice for sharpness.
+\end{theorem}
+
+The obstruction comes from two bounds. Let $\kappa$ be the minimum
+row sum of $w$ and put $\tau=(d-1)(d-2)$. Binary values cover every
+integer from $m\kappa+\tau$ onwards. Below this tail, for $d\ge5$
+and $2m\ge\tau$, a missing degree must be at least $m(\kappa+1)$. Interpolation forces a cut with at least two vertices
+on each side, and its weight is at least $\kappa+1$. Since
+$m\kappa+\tau\le m(\kappa+2)$, only cuts of weight $\kappa+1$
+can matter. The excess over $m(\kappa+1)$ is controlled by the
+powers $1,T,\ldots,T^{m-1}$ in the substitution basis.
+For two triples at distance one this excess has to be even. This accounts for
+the late sextic failure.
+
+Section~\ref{basic} proves the two degree bounds needed for the
+reduction. Section~\ref{cut} classifies the relevant cuts.
+Theorems~\ref{band} and~\ref{allfour} determine the entire difference
+set in the range above and for every quartic, respectively.
+Section~\ref{end} deduces Theorem~\ref{main} and proves that equality
+can fail at the next degree for every $d\ge6$.
+
+\paragraph{Related work.}
+Ziegler studied cubic Thue equations over function fields
+\cite{Zi} and splitting-type equations with a dominant parameter
+\cite{ZiHigher}. Fuchs, Jurasi\'c and Paulin \cite{FJP} treated the
+quartic with centers $0,1,-1,S$ and nonzero constant right-hand
+side. Fuchs and Jadrijevi\'c \cite{FJ} imposed a degree bound on the
+right-hand side in a different quartic family. For height bounds
+in norm form equations under nondegeneracy hypotheses see Mason
+\cite{Mason} and Ga\'al \cite{Gaal}. Here the right-hand side varies
+and the comparison is between sets of degrees after excluding
+the original order.
+
+Section~2 of Chen's preprint \cite{Chen} allows the same
+general hypotheses on the centers. We recall the local calculation
+of Lemma~2.1, use the exchange step in the proof of Lemma~2.2 and
+use the degree vectors of the units in Proposition~2.3. We do not
+need the assertion that these units generate all units modulo
+constants.
+
+Four related manuscripts share parts of the argument. The reduction
+by units appears in \cite{OneVal}, and the binary realization
+and closest-branch formulas are special cases of \cite{Binary}.
+The full-basis study \cite{PB} includes the binary tail, redundancy
+of the last coordinate (hence the cubic equality), a quartic gap
+and the full spectrum for one moving center. The chain problem
+in \cite{Chains} maximizes the number of strict inclusions over
+centers and substitution degrees. We fix the first two coordinates
+and determine the last degree at which any inclusion can be strict.
+All arguments needed here are included below.
+
+\section{Degrees, binary constructions and a cut}\label{basic}
+Set $\tau=(d-1)(d-2)$, $U_i=\beta-a_i$ and
+\[
+ s_i=\sum_j w_{ij},\quad \kappa=\min_i s_i,\quad
+ W=mw,\quad K_i=ms_i,\quad K=m\kappa.
+\]
+For a set $J$ use $U_J=\prod_{i\in J}U_i$ and
+$w(i,J)=\sum_{j\in J} w_{ij}$. We write $v_i$ for Laurent degree
+at branch $i$ in the parameter of the order in use, with
+$\deg 0=-\infty$. Polynomial degree gives
+$w_{ij}\le\max(w_{ik},w_{kj})$.
+Zero classes have identical rows within each class and all
+cross distances are positive. In particular the positive graph
+is connected and $\kappa\ge1$.
+
+\paragraph{Local formulas.}
+Put $z=1/S$ and $X=a_i+z^{s_i}Y$. In the product the factor
+$z^{s_i}$ cancels the powers $z^{-w_{ij}}$ from the other factors.
+The reduction modulo $z$ is $1+cY$ for some $c\ne0$. The simple root lifts to a Laurent
+series and defines $\beta_i$ with $\deg_S(\beta_i-a_i)=-s_i$.
+For $j\ne i$ both $\beta_i-\beta_j$ and $\beta_i-a_j$ have
+degree $w_{ij}$. Substitution multiplies these degrees by $m$ since the leading
+term of a Laurent series stays dominant. We use the same branch
+labels after composition with $P$.
+The polynomial is irreducible over either rational function
+field. In fact a nontrivial proper monic factor would be
+polynomial by integrality and would select a subset of branches.
+Evaluate at a center outside the subset joined to it by a
+positive edge. The resulting polynomial has positive degree and
+divides one, a contradiction.
+
+The $U_i$ are old units since their product is $-1$.
+Multiplying by an old unit acts invertibly on the power basis
+over $\C[S]$ and preserves primitivity, newness and $N$.
+If $\Delta$ is the Laplacian of $W$, the degrees of $U_i$
+upstairs form column $i$ of $-\Delta$. Write $v_i$ for the degree
+in $S$ on a column and in $T$ on the whole element. Successive
+cancellation of leading terms by $P(T)^kT^j$, $0\le j<m$,
+gives a basis $1,T,\ldots,T^{m-1}$ over $\C[P]$ since the degrees
+$mk+j$ are all distinct. Applying this to each coordinate of
+$u\ne0$ gives the unique expansion
+\begin{equation}\label{columns}
+ u=\sum_{j=0}^{m-1}T^j A_j,\quad A_j\in A_0,\quad
+ b_i=v_i(u)=\max_j\{m v_i(A_j)+j\},\quad N(u)=\sum_i b_i.
+\end{equation}
+Indeed the finite entries of the maximum have distinct residues.
+In particular $u$ is new precisely when some column with positive
+index is nonzero. The sum of the downstairs degrees of any
+nonzero column is nonnegative, being a polynomial norm degree.
+The same observation holds upstairs.
+
+\begin{lemma}[Binary degrees]\label{binary}
+For each $i$ and $L\ge1$ we have
+\begin{equation}\label{bins}
+ [K_i+(d-1)L,K_i+dL]\subseteq\N_2,\qquad
+ [K_i+\tau,\infty)\subseteq\N_2 .
+\end{equation}
+All intervals in this paper are integral.
+For a primitive new binary element $X-\beta Y$ put $L=\deg_T Y$.
+Choose $i$ giving $e=\min_k\deg_T(X-\beta_k Y)$. Then
+\begin{equation}\label{closest}
+ N=e+\sum_{j\ne i}\max(e,L+W_{ij}),\qquad
+ e+L\ge1,\qquad e<0\ \Longrightarrow\ L\ge K_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $Y\notin\C[P]$ of degree $L\ge1$, for example
+$T^L+\lambda T$. At most one $\lambda$ gives an old polynomial
+since $T\notin\C[P]$, and for $L=1$ we also avoid $\lambda=-1$.
+For $0\le e\le L$ let
+$X=[\beta_iY]_++Z$, where the bracket denotes polynomial part
+in $T$ and $Z$ is general of degree $e$. At $i$ the degree is $e$,
+elsewhere it is $L+W_{ij}$. Ties exclude finitely many leading
+coefficients. Avoid also $X(t)=0$ at the finitely many roots
+$t$ of $Y$. These are simultaneous proper affine exclusions,
+also for constant $Z$. Thus the degree is $K_i+(d-1)L+e$. The next left endpoint
+minus the current right endpoint is $d-1-L$, so the intervals
+join from $L=d-2$ onwards.
+
+For necessity, $Y\ne0$ by primitivity and newness. Minimality of
+$e$ prevents a drop at equality in the maximum in \eqref{closest}.
+Expand $X,Y$ in columns $X_j,Y_j$ as in \eqref{columns}. Some
+minor $X_jY_k-X_kY_j$ is nonzero. Otherwise all columns are
+multiples of a single primitive pair over $\C[S]$, with polynomial
+multipliers by B\'ezout. The combined multiplier must be constant
+by primitivity upstairs, contradicting newness. Subtract $\beta_i$
+times the second row from the first. By \eqref{columns},
+$m v_i(X_j-\beta Y_j)\le e-j$ and $m\deg_S Y_j\le L-j$.
+For the nonzero minor, $j+k\ge1$ and
+\[
+ 0\le m\deg_S(X_jY_k-X_kY_j)\le e+L-j-k.
+\]
+Finally if $e<0$ and $L<K_i$, the polynomial $X-a_iY$ has
+negative degree, hence vanishes. This contradicts the nonzero minor.
+Independently of the sign of $e$, summing the lower bounds
+$L+W_{ij}$ for $j\ne i$ and using $e+L\ge1$ gives
+\begin{equation}\label{cost}
+ N\ge K_i+(d-2)L+1 .
+\end{equation}
+\end{proof}
+
+
+The polynomial part in the binary construction matters even at a
+constant center. For $0,2,3,5,S$ and $P=2T^2-3T+7$, the branch
+at zero starts with $-T^{-2}/60$. For $Y=T^3+3T$ the choice
+$X=14$ therefore gives error degree one and norm degree $15$.
+Taking $X=[\beta_iY]_++14$ at this branch gives error degree zero
+and norm degree $14$. In the latter case the scalar polynomial is
+$14-T/60-1/40$, which has no common zero with $Y$.
+
+\paragraph{Interpolation and exchange.}
+Over either parameter take a nonzero polynomial $H$ of degree
+$r<d$ in the generator, with polynomial coefficients.
+Write $b_i=v_i(H)$ and use $D_{ij}$ for the distances in that
+parameter. On any set $F$ of $r+1$ vertices,
+\begin{equation}\label{interp}
+ [X^r]H=\sum_{i\in F}\frac{H(\beta_i)}
+                   {\prod_{j\in F\setminus\{i\}}(\beta_i-\beta_j)} .
+\end{equation}
+Thus some $i\in F$ has $b_i\ge\sum_{j\in F}D_{ij}$, since
+the left side has nonnegative degree. Following the exchange
+in \cite[proof of Lemma~2.2]{Chen}, choose $F$ maximizing
+$\sum_{i<j,\ i,j\in F}D_{ij}-\sum_{i\in F} b_i$.
+For the index $i$ just found set $J=F\setminus\{i\}$. Replacing
+$i$ by any $k\notin J$ gives
+\begin{equation}\label{exchange}
+ b_k-\sum_{j\in J}D_{kj}\ \ge\
+ b_i-\sum_{j\in J}D_{ij}\ \ge\ 0 .
+\end{equation}
+This also holds for $r=0$. No primitivity or sign condition on
+the vector is needed.
+
+\begin{lemma}[Reduction to one cut]\label{reduce}
+Put $E=\sum_{i<j}W_{ij}$. Suppose $n\in\mathcal D$ and $n<E$.
+Then a primitive new representative of degree $n$ has branch
+degrees $0\le b_i<K_i$ after multiplication by a suitable old
+unit. Its reduced polynomial in the generator has degree
+$2\le p\le d-2$. For some $J$ of size $p$ we have
+\begin{equation}\label{cutvector}
+ x_i=\begin{cases}0&i\in J,\\w(i,J)&i\notin J,\end{cases}
+ \quad c=\sum_i x_i,\qquad b_i=mx_i+\delta_i,\qquad \delta_i\ge0 .
+\end{equation}
+Here $c$ is the weight of the cut downstairs.
+\end{lemma}
+\begin{proof}
+We give the translation argument from \cite{OneVal,PB,Chains}.
+Multiplication by products of the $U_i$ and their inverses
+realizes every translate by $\Delta\Z^d$. First minimize
+$\sum_i\max(0,-b_i)$ among these translates. Its minimizers
+form a finite set of integer vectors because their sum of entries
+is fixed and the negative parts are bounded.
+
+Suppose some minimizer has a negative entry at $q$. Fix $q$,
+and among the minimizers negative there choose one minimizing
+$\sigma^t b$, where $\Delta\sigma=\one-d e_q$ and $e_q$ is a
+coordinate vector. Such a $\sigma$ exists by connectivity.
+Starting at $F=\{q\}$, add any vertex $i$ outside $F$ with
+$b_i<mw(i,F)$. If the complement $I$ is nonempty when this
+stops, translate to $b-\Delta\one_I$. On $I$ the result is
+nonnegative and on $F$ no entry decreases. Unless the negative
+mass drops, the entry at $q$ stays negative and the second
+objective drops by $|I|$, a contradiction. Hence the procedure
+orders all vertices. Each initial segment $F$ satisfies
+$b_i<mw(i,F)$ for every $i\in F$. Taking the first $r+1$
+vertices, where $r$ is the current degree in the generator,
+contradicts \eqref{interp}. This proves nonnegativity.
+
+Now fire a single vertex $i$ whenever $b_i\ge K_i$, by multiplying
+by $U_i$. This preserves nonnegativity. Treat $W_{ij}$ as the
+number of parallel edges, as in the graph divisor interpretation
+\cite{BN}. We recall the edge-count argument
+\cite{BLS,KT}. In an infinite play a vertex that fires infinitely
+often forces each positive neighbor to do so, since every entry
+is bounded by $n$. By connectivity a finite prefix includes
+every vertex. At its end each edge contributes a chip still
+present at the endpoint whose last firing was earlier.
+This gives $n\ge E$. Thus the play terminates with $b_i<K_i$
+for all $i$. Interpolation on all $d$ branches rules out degree
+$d-1$ in the generator, and $n\notin\N_2$ rules out degree
+at most one. Apply \eqref{exchange} upstairs to obtain
+\eqref{cutvector}.
+\end{proof}
+
+In degree three, $E$ is a multiple of $m$ strictly exceeding $K$
+since $2E\ge3K$. By \eqref{bins} any missed degree is below
+$K+2\le E$. Lemma~\ref{reduce} would require $2\le p\le1$.
+This proves the cubic assertion.
+
+\begin{lemma}[The residue above the cut]\label{res}
+Let $u$ be any new element of degree at most $|J|$ in the
+generator, for a nonempty proper set $J$. Suppose its branch
+degrees satisfy \eqref{cutvector} and put
+$u_0=N(u)-mc=\sum_i\delta_i$. Throughout this lemma assume
+$\delta_i<m$ for every $i$, as holds in particular if $u_0<m$.
+Then $u_0>0$ and for the highest nonzero column index $t$ we have
+\begin{equation}\label{residue}
+ 1\le t<m,\qquad (d-c)t\le u_0\le dt .
+\end{equation}
+If, in addition, each side of the cut meets at least two zero classes, then
+\begin{equation}\label{sides}
+ u_0=|J|a+(d-|J|)b,\qquad 0\le a,b<m
+\end{equation}
+for integers $a,b$.
+\end{lemma}
+\begin{proof}
+By \eqref{columns} any nonzero column satisfies
+\begin{equation}\label{floor}
+ v_i(A_j)\le x_i+\left\lfloor\frac{\delta_i-j}{m}\right\rfloor .
+\end{equation}
+This inequality itself needs no strict bound. With $\delta_i<m$
+all these degrees are at most $x_i$, and $\delta_i$ is the largest
+column index attaining $x_i$ there.
+The total deficit $\sum_i(x_i-v_i(A_t))$ is at most $c$ by
+nonnegativity of the norm degree. At least $d-c$ vertices
+therefore have $\delta_i=t$. To exclude $u_0=0$ even when $c\ge d$,
+apply \eqref{exchange} downstairs to $A_t$. It yields a set
+$J'$ of its reduced degree with $v_i(A_t)\ge w(i,J')$ off $J'$.
+For $u_0=0$ we would have $v_i(A_t)<x_i$ everywhere. This
+forces $J\subseteq J'$ and then contradicts the inequality at
+any vertex outside $J'$.
+
+For the second assertion all columns have generator degree at
+most $p=|J|$, by uniqueness of expansion. Interpolate a column
+on $J$ and one outside vertex. Its coefficient of $X^p$ has
+degree at most zero by the bounds $x_i$, hence is constant.
+Subtract that constant times $U_J$. The remainder has degree
+less than $p$ and is bounded by zero at all points of $J$.
+If its degree is $q>0$, interpolate on $q+1$ of them containing
+a positive edge. Every denominator then has positive degree
+since the selected points meet two zero classes. This is
+impossible, so the remainder is constant. Thus the columns
+are $\alpha_j U_J+\gamma_j$ for complex constants. The degrees of
+$U_J$ are strictly negative on $J$ and strictly positive off $J$.
+Indeed the degree at $i\in J$ is $-w(i,J^c)$ and the degree at
+$i\notin J$ is $w(i,J)$. Hence $\delta_i$ on $J$ is the
+largest $j$ with $\gamma_j\ne0$, and off $J$ it is the largest
+$j$ with $\alpha_j\ne0$. Both maxima exist by \eqref{cutvector}
+and the strict bounds. This proves \eqref{sides}.
+\end{proof}
+
+\begin{example}\label{counter}
+The strict coordinate bound in Lemma~\ref{res} cannot be
+relaxed to $\delta_i\le m$ in \eqref{sides}. Take $d=8$,
+$P=T^4$ and centers $0,1,2,3,S,S+1,S+2,S+3$. The monic new
+quadratic $\beta(\beta-S)+\beta+T$ has vector
+$(1,4,4,4,4,4,4,4)$, so $n=29<E=64$.
+It has no binary counterpart. Indeed \eqref{closest} reads
+$N=e+3\max(e,L)+4\max(e,L+4)$.
+Negative error would require $L\ge16$ and give $N\ge17+6L$.
+For $0\le e\le L$ we would need $13\in[7L,8L]$, and for
+$e\ge L$ the degree is divisible by four.
+The vector is already stable. In the maximizing-set argument
+the triple of centers $0,1,S$ attains $8-9=-1$, since any
+triple has internal weight at most eight and degree sum at least
+nine. Deleting the vertex $1$ gives $J$ corresponding to $0,S$.
+Both sides meet both classes. Here $c=6$ and the surplus
+is $1+4=5$, which cannot equal $2a+6b$.
+\end{example}
+
+
+\section{Cuts within one unit of the minimum row sum}\label{cut}
+In the terminology of restricted edge-connectivity
+\cite{UV}, deleting a restricted cut must leave no isolated
+vertices. Here we impose only a cardinality constraint on each
+side, the convention of non-singleton cuts, cf.\ \cite{GNT}.
+A whole side may consist of mutually zero-distance
+vertices, as in the first line of the next table.
+
+\begin{lemma}\label{near}
+Suppose $d\ge5$. A cut into sides of sizes at least two has
+weight $c\ge\kappa+1$. If $c=\kappa+1$, all positive distances
+are one, and the possibilities are as follows.
+\[
+\begin{array}{c|c|c|c|c}
+ d&\text{zero classes}&\text{side sizes}&\kappa&c\\ \hline
+ d\ge5&(d-1,1)&2,d-2&1&2\\
+ 5&(3,2)&2,3&2&3\\
+ 5&(2,2,1)&2,3&3&4\\
+ 6&(3,3)&2,4&3&4
+\end{array}
+\]
+In the last three lines each side meets at least two zero classes.
+\end{lemma}
+\begin{proof}
+Assume $c\le\kappa+1$. Put $D=\max w_{ij}\ge1$ and partition
+the vertices by $w_{ij}<D$ into top classes. For either side $H$
+and $i\in H$,
+\begin{equation}\label{diff}
+ 1\ge c-s_i=\sum_{j\in H\setminus\{i\}}(w(j,H^c)-w_{ji}).
+\end{equation}
+If $H$ is contained in one top class and $q$ points lie outside
+that class, every summand is at least $(q-1)D+1$.
+Thus $|H|=2$, $q=1$ and $c=\kappa+1$. Equality for each choice
+of $i$ forces the two vertices to be at distance $D-1$, and
+both to have distance zero to every vertex of their class on
+the other side. Such a vertex exists, so $D-1=0$. This is
+the first line.
+
+Otherwise write the sides as $A,B$ with $2\le a=|A|\le b=|B|$,
+so $b\ge3$. Each side meets at least two top classes. Every vertex sees
+a crossing edge of weight $D$, so all summands in \eqref{diff}
+are nonnegative. For $j\in A$ let
+$q_j$ count the points in $B$ outside its top class.
+Taking any $i\in A$ distinct from $j$ gives $(q_j-1)D\le1$.
+For $j,k\in A$ in different classes, $q_j+q_k\ge b$.
+As these counts are integers we must have $D=1$, $b\le4$
+and at least one $q_j=2$, giving $c=\kappa+1$.
+
+For $b=4$ every class represented in $A$ has at least two
+points in $B$, so exactly two such classes occur, twice each
+in $B$. All $q_j=2$, so \eqref{diff} gives $a-1\le1$ and $a=2$.
+For $b=3$ we cannot have $a=3$. Indeed at most one point of
+$A$ could have $q_j=2$, by choosing the remaining point in
+\eqref{diff} if there were two. The two or more points with
+$q_j=1$ must belong to the same class since it contains two
+points of $B$. At one of these points \eqref{diff} counts
+one from its classmate and $2-1=1$ from the point in a
+different class, a contradiction. Thus $a=2$. Each of its two classes occurs
+in $B$ and the third point of $B$ supplies the two five-vertex
+possibilities.
+\end{proof}
+
+All four lines really occur. Writing letters for zero classes
+and using distance one between letters, examples are two leaves
+of a star against the rest, $AB\mid AAB$, $AB\mid ABC$, and
+$AB\mid AABB$. In particular the stronger claim that every
+near-minimum cut comes from a star would fail already in degree five.
+
+
+\section{All missed degrees for large substitutions}\label{large}
+In this section $d\ge5$ and $2m\ge\tau$. We call the first
+line of Lemma~\ref{near} a \emph{star of weight one}.
+A translation of all centers by the same polynomial induces an
+invertible triangular change of coordinates over $\C[S]$ in
+every layer. Thus for this star we can take $d-1$ constant centers
+and one linear center. Define
+\[
+ \mathcal B(m)=\bigcup_{z\ge1}[m+(d-1)z,m+dz],\qquad
+ \mathcal Q(m)=\bigcup_{1\le t<m}[2m+(d-2)t,2m+dt].
+\]
+\begin{theorem}\label{band}
+In the stated range all differences $\mathcal D$ are already
+attained in $\N_3$. They are given as follows.
+\begin{enumerate}
+\item For a star of weight one, $\N_2=\mathcal B(m)$ and
+$\mathcal D=\mathcal Q(m)\setminus\mathcal B(m)$.
+\item For $d=6$ with two zero classes of size three at distance one,
+\[
+ \mathcal D=\{3m+q:q\in\{13,14,19\},\quad q>m,\quad
+                  q\equiv m\pmod 2\}.
+\]
+\item In all other cases $\mathcal D=\varnothing$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose $n\in\mathcal D$. Lemma~\ref{binary} gives
+\[
+ n<K+\tau\le m(\kappa+2).
+\]
+The downstairs total edge weight $E/m$ is an integer at least
+$d\kappa/2>\kappa+1$. Thus $n<E$. Lemmas~\ref{reduce}
+and \ref{near} force $c=\kappa+1$. We have
+\begin{equation}\label{bandwidth}
+ n=m(\kappa+1)+u_0,\qquad 0\le u_0\le\tau-1-m<m.
+\end{equation}
+Lemma~\ref{res} applies, leaving only the rows in the table.
+
+\paragraph{The star.}
+The intervals $\mathcal B(m)$ are binary by \eqref{bins}.
+It suffices to test necessity below $m+\tau$, since the intervals
+already include this tail. In \eqref{closest}, a negative $e$
+would give $N\ge K_i+(d-2)L+1$ with $L\ge K_i\ge m\ge d-1$.
+For $e\ge0$ the moving center cannot minimize the error, since
+$(d-1)m\ge m+\tau$. At a constant center the formula reads
+\[
+ N=e+(d-2)\max(e,L)+\max(e,L+m).
+\]
+We cannot have $e\ge L+m$ below the tail, as then $N=de\ge dm$.
+For $e\le L$ set $z=L$, and otherwise set $z=e$.
+In either case $z\ge1$ by $e+L\ge1$ and $N$ belongs to the
+indicated interval of $\mathcal B(m)$.
+
+In particular the full spectrum of a star, also determined by
+a different method in \cite{PB}, can be compared directly with
+these intervals. Now $c=2$, so \eqref{residue} proves that every missed degree
+lies in $\mathcal Q(m)$. To realize its intervals, take two
+constant vertices $1,2$ and a general linear combination of
+\[
+ T^t U_1U_2,\qquad T^{t-\epsilon_1}U_2,\qquad
+ T^{t-\epsilon_2}U_1,\qquad 1,\qquad
+ 0\le\epsilon_i\le t<m,\quad t\ge1.
+\]
+At the two marked vertices the maxima are $t-\epsilon_i$,
+at the other constants they are $t$, and at the moving vertex
+the maximum is $2m+t$. Avoid the finitely many hyperplanes of
+leading cancellation, including that of the quadratic coefficient.
+The latter coefficient is a nonzero multiple of $T^t$ and makes
+the element new. The free constant also prevents common coordinate
+vanishing at $T=0$, so the element is primitive. The sum is
+$2m+dt-\epsilon_1-\epsilon_2$. Since the two deductions independently
+range from $0$ to $t$, this fills the claimed interval.
+
+\paragraph{The two other five-vertex cases.}
+Here $m\ge6$ and $c=3$ or $4$. By \eqref{sides} and $u_0>0$
+we have $u_0\ge2$. Thus
+$8\le n-K=m+u_0\le11$. The values $8,9,10$ above $K$ are
+binary by \eqref{bins} with $L=2$. For a minimum row $i$
+let $l$ denote its zero class size, either two or three.
+Take
+\[
+ T U_i+T^{1+6/l}+1.
+\]
+This is primitive and new since its linear coefficient is $T$
+and its value at $T=0$ is one. The $l$ entries in that class
+are $1+6/l$, the others $m+1$. Their sum is $K+11$.
+
+\paragraph{Two triples.}
+Now $m\ge10$, $K=3m$ and $c=4$. The two sides have sizes two
+and four. By \eqref{sides}, $u_0$ is positive and even. Hence
+\[
+ n=3m+q,\qquad m+2\le q\le19,\qquad q\equiv m\pmod2 .
+\]
+Conversely each such $q$ is attained by $T^{(q-m)/2}+U_iU_j$
+with one vertex from each class. The exponent lies between $1$ and $4<m$, so the monic
+quadratic is primitive and new. Its four unmarked
+degrees are $m$, and the two marked degrees equal the exponent.
+
+For binary representatives the formula is
+\[
+ N=e+2\max(e,L)+3\max(e,L+m).
+\]
+If $e<0$ then $L\ge3m$ and \eqref{cost} puts $N$ in the tail. For $0\le e\le L$
+the possible offsets $N-K$ lie in $[5L,6L]$, and \eqref{bins}
+realizes these intervals for $L\ge1$. For $L\le e<L+m$
+the offset is divisible by three. Larger $e$ give $N\ge6m$.
+In $[12,19]$ the intervals already cover $12,15,16,17,18$,
+including all multiples of three. This leaves exactly the three
+offsets in the statement.
+\end{proof}
+
+
+\section{Quartics at every substitution degree}\label{quartic}
+Here $D$ denotes the \emph{upstairs} diameter $\max W_{ij}$.
+This distinction matters when the centers already have nonlinear
+differences.
+
+\begin{theorem}\label{allfour}
+For $d=4$, $\mathcal D=\{K+5\}$ precisely in the following cases.
+\begin{enumerate}
+\item There are two zero classes of size two and $D\in\{2,3,4\}$.
+\item The zero classes have sizes three and one and $D=3$.
+\end{enumerate}
+Otherwise $\mathcal D=\varnothing$. In both exceptional cases
+$K+5\in\N_3$.
+\end{theorem}
+\begin{proof}
+We first record the needed cut facts directly. Every cut
+into pairs has upstairs weight at least $K$, with equality
+possible only for two zero classes of size two, each split by
+the cut. Indeed if the internal weights of the two sides are
+$A,B$ and their crossing weight is $C$, each column sum of
+the two by two crossing matrix is at least $A$ and each row
+sum at least $B$ by the strong triangle inequality. Thus
+\[
+ 4K\le2(A+B+C)\le4C.
+\]
+Equality forces $A=B=C/2$, and each row and column has sum
+$C/2$ with an entry at least $C/2$. The crossing matrix has
+one zero in each row and column and the assertion follows.
+
+Suppose $n$ is missed. By \eqref{bins} we have $n\le K+5$
+and $n\ne K+3,K+4$. If $n\le K+2$, then $n<E$, since
+$E\ge2K$ and $K=2$ would force a star with $E=6$.
+Apply Lemma~\ref{reduce}. The cut weight $mc$ is at least $K$.
+Equality $n=mc$ would give zero surplus, which
+Lemma~\ref{res} excludes.
+As $mc,K$ are multiples of $m\ge2$, we have $mc=K$.
+Thus $J$ splits both pairs. For $n=K+1$ the surplus is one, so \eqref{sides} would
+give $1=2a+2b$. For $n=K+2$ take $T+U_i$, of degrees
+$1,1,D,D$ after relabeling. This works even if $m=2$, when the strict surplus bound
+need not apply at $K+2$.
+This leaves only $n=K+5$.
+
+\paragraph{A singleton class.}
+For a vertex $i$ in a singleton zero class the increments
+$1,2,3,5$ above $K_i$ are all binary. For the first two use
+$U_i+T$ and $U_i+\lambda T^2+T$, with $\lambda$ general to
+avoid leading cancellation and membership in $\C[P]$ of the
+scalar summand. For the third use \eqref{bins}. For the fifth
+use $T U_i+T^2+1$, with branch degrees two at $i$ and
+$1+W_{ij}$ elsewhere. In particular a minimum row in a singleton
+class disposes of the case.
+
+If the classes have sizes $2,1,1$ with the pair a minimum row,
+label the pair $1,2$ and put
+$A=W_{13}\le B=W_{14}$, $H=W_{34}$. Then
+$K=A+B$, $E=2K+H>K+5$ since $K\ge4$ and $H\ge2$.
+The three cut weights are $2K,K+H,K+H$.
+A weight $2K$ strictly below $K+5$ requires $K=4$, hence
+$H\le4$. A weight $K+H$ strictly below $K+5$ also forces
+$H\le4$. These are all possibilities by Lemmas~\ref{reduce}
+and \ref{res}. The singleton row at vertex three has
+$K_3-K=A+H-B$, equal to $A$ if $A<B$ (then $H=B$)
+and to $H$ otherwise. This difference lies in $\{2,3,4\}$,
+so one of the increments just constructed fills $K+5$.
+
+\paragraph{Changing the parameter for two classes.}
+Translate by a center of the first class and call the new
+generator $x$. All centers are then constants or $Q(S)$ plus
+constants for a single nonconstant $Q$. Put $Z=Q(P(T))$.
+Explicitly, take $Q=a_j-a_i$ for the chosen origin $a_i$
+and a center $a_j$ in the other class.
+The degree of $Z$ is $D$. Relative to $Z$ the positive distances
+downstairs are one. The old order $\C[Z,x]$ is contained in
+$\C[P(T),x]$, so a new element stays new. Compare the parameter
+rings in \cite{FJP,Chains}. Whenever reduction is needed we first
+apply Lemma~\ref{reduce} to the original problem. We then keep
+the representative and its branch degrees fixed and expand it
+over $\C[Z,x]$. In \eqref{cutvector}, $mx_i$ becomes $D y_i$,
+where $y_i=0$ on $J$ and $y_i$ counts positive edges into $J$
+elsewhere. The surplus does not change. Lemma~\ref{res} only
+requires newness, the bound on the generator degree and the stated
+bounds on the branch degrees. Whether the degree is still missing
+for the smaller old order is irrelevant.
+
+\paragraph{Three plus one.}
+Here $K=D$. For $D=2$ the singleton row gives $3D+1=K+5$.
+For $D\ge3$ the target $K+5$ is below $E=3D$ and every pair
+cut has weight $2D$. After reduction the surplus is $5-D$,
+so $D\le5$. Since $5-D<D$, apply Lemma~\ref{res} with
+substitution degree $D$ and $\sum_i y_i=2$. We obtain
+$5-D\ge(4-2)t\ge2$, forcing $D=3$.
+
+For $D=3$ the degree $8$ is realized by
+$1+T U_1U_2$ using two of the three vertices in the large
+class. The degrees are $0,0,1,7$. The highest coefficient $T$
+gives newness and the value at $T=0$ gives primitivity.
+A binary representative with least error at the singleton
+would have $N\ge e+3(L+3)\ge10$. At a vertex of the triple,
+\[
+ N=e+2\max(e,L)+\max(e,L+3).
+\]
+If $e<L$, the equation $3L+e=5$ with $e+L\ge1$ gives
+$L=2,e=-1$, contradicting $L\ge3$ for a negative error.
+If $L\le e<L+3$, the equation $3e+L=5$ has no solution
+in that range. If $e\ge L+3$, then $N\ge12$.
+
+\paragraph{Two plus two.}
+Here $K=2D$. The binary spectrum always misses $2D+5$.
+Indeed $N=e+\max(e,L)+2\max(e,L+D)$ is even for $e\ge L$.
+Otherwise $3L+e=5$ again gives $L=2,e=-1$, now contradicting
+$L\ge2D$.
+
+For $D\le4$ use the translated centers $0,c,Z,Z+g$ with
+$c,g\in\C^\times$. Put $V=x(x-Z)$ and choose
+$\lambda\notin\{0,-g\}$.
+\[
+ \begin{array}{c|c|c|c}
+ D&\text{representative}&\text{branch degrees}&N\\ \hline
+ 2&V+Tx+T&(1,2,3,3)&9\\
+ 3&V+Tx+1&(0,3,4,4)&11\\
+ 4&V+\lambda x+T&(1,4,4,4)&13
+ \end{array}
+\]
+These quadratics are primitive by monicity. In the first two
+rows $T-Z$ is a new coefficient and in the third the constant
+coefficient is $T$. The fourth branch in the last row uses
+$g+\lambda\ne0$.
+
+For $D\ge5$ the target $2D+5$ is below $E=4D$.
+Lemma~\ref{reduce} gives a mixed pair $J$, since the other
+cut has weight $4D$. Numbering the two vertices of $J$ first,
+the degrees are
+\[
+                  (0,0,D,D)+\delta,\qquad
+                  \delta_i\ge0,\quad\sum_i\delta_i=5 .
+\]
+Expand now over $\C[Z,x]$. Both sides meet both classes.
+If each $\delta_i<D$, \eqref{sides} gives $5=2a+2b$, impossible.
+Otherwise $D=5$ and one vertex carries the entire surplus.
+For any nonzero column of index $j>0$, \eqref{floor} with
+modulus $D$ bounds the degrees by $(0,0,1,1)$, strictly at the
+three vertices of zero surplus. Their sum is at most $2-3<0$,
+contradicting polynomiality of the column norm. Such a column
+must exist by newness. This completes the classification.
+\end{proof}
+
+\section{The final failure and nonmonotonicity}\label{end}
+\begin{proof}[Proof of Theorem~\ref{main}]
+The cubic case follows from Lemma~\ref{reduce}. In degree four
+the positive upstairs distances are multiples of $m$.
+Theorem~\ref{allfour} therefore gives stabilization at five and
+exactly the stated failure at four.
+
+Let $d\ge5$ and $H=(d-2)^2-1=(d-1)(d-3)$. We have $2H\ge\tau$.
+For a star of weight one the least member of $\mathcal Q(m)$
+is $2m+d-2$. For $m\ge H+1$ it is at least $m+\tau$.
+At $m=H$ it is $m+\tau-1$. This is missing from $\mathcal B(m)$,
+since the interval for $z=d-3$ ends at $m+\tau-2$ and the next
+starts at $m+\tau$. All larger integers are binary.
+At the missing degree one can use $1+T U_1U_2$ on two
+constant centers. This proves the asserted threshold and
+classification outside degree six by Theorem~\ref{band}.
+
+For $d=6$ the star is already binary at every $m\ge16$.
+In the two-triple case of Theorem~\ref{band} the offset $q$
+must be at least $m+2$ and at most $19$, so the last failure
+is $m=17$, $q=19$, giving $70$.
+For instance, use $0,1,2,S,S+1,S+2$ and $T+\beta(\beta-S)$.
+For the quartic take $0,1,S,S+1$ and $\lambda=1$ in the
+last row of the construction in Section~\ref{quartic}. The general star
+can use $0,1,\ldots,d-2,S$. This proves all assertions.
+\end{proof}
+
+\begin{corollary}\label{nonmono}
+For each $d\ge6$ there are substitution degrees $m<m'$ such
+that every configuration has binary equality at $m$ but some
+configuration fails at $m'$. Even the same centers can be used.
+\end{corollary}
+\begin{proof}
+In degree six the star has stabilized at $16$. For the two triples
+the only possible offset at $m=16$ would be $19$, of the wrong
+parity. Thus all centers give equality there, whereas two triples
+fail at $17$. For $d\ge7$
+use $m=H-3$ and $m'=H-2$, with $H$ as above. Both lie in
+the range of Theorem~\ref{band} since
+$2(H-3)-\tau=(d-1)(d-4)-6\ge0$. Only the star needs testing.
+At $m=H-3$ the interval for $t=1$ in $\mathcal Q(m)$ is
+$[m+\tau-4,m+\tau-2]$, contained in
+$[m+\tau-(d-1),m+\tau-2]$, the interval of $\mathcal B(m)$
+for $z=d-3$. The remaining intervals start
+at or above $m+\tau$ since $d-2\ge5$. At $m'$ the first
+interval reaches the missing integer $m'+\tau-1$ instead.
+\end{proof}
+
+In particular the least substitution degree giving equality
+for every configuration need not be the eventual threshold.
+The two-triple obstruction in degree six also illustrates why
+one must allow several moving centers when seeking a uniform bound.
+
+
+\paragraph{Use of AI tools.}
+OpenAI Codex (GPT-6, desktop application, 29 December 2026)
+assisted with checking mathematical arguments, comparing related
+drafts, locating references and preparing verification code.
+It drafted the revised abstract and introduction and contributed
+text and proof revisions throughout, including the exchange
+argument and the change of parameter for quartics. Earlier drafts
+also underwent AI-assisted review. The finite tests are independent
+checks and are not assumptions of the proofs. The manuscript was primarily AI-generated; independent human verification of the mathematical arguments is not claimed.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BN} M. Baker and S. Norine,
+\href{https://doi.org/10.1016/j.aim.2007.04.012}{Riemann--Roch and
+Abel--Jacobi theory on a finite graph},
+Adv. Math. 215 (2007), 766--788.
+\bibitem{BLS} A. Bj\"orner, L. Lov\'asz and P. W. Shor,
+\href{https://doi.org/10.1016/S0195-6698(13)80111-4}{Chip-firing games on graphs},
+European J. Combin. 12 (1991), 283--291.
+\bibitem{Chen} P. Chen,
+\href{https://aixiv.online/html/2612.10221v1}{Split Thue equations with
+strictly increasing degrees and a diameter criterion for units},
+preprint, aiXiv:2612.10221v1 [math.NT], 24 December 2026.
+\bibitem{FJ} C. Fuchs and B. Jadrijevi\'c,
+\href{https://doi.org/10.1017/S0305004107000217}{On a parametric family of
+Thue inequalities over function fields},
+Math. Proc. Cambridge Philos. Soc. 143 (2007), 9--23.
+\bibitem{FJP} C. Fuchs, A. Jurasi\'c and R. Paulin,
+\href{https://doi.org/10.1007/s00605-015-0864-y}{Elementary resolution of
+a family of quartic Thue equations over function fields},
+Monatsh. Math. 180 (2016), 205--211.
+\bibitem{Gaal} I. Ga\'al,
+\href{https://doi.org/10.4064/aa-51-1-61-73}{Inhomogeneous norm form
+equations over function fields}, Acta Arith. 51 (1988), 61--73.
+\bibitem{GNT} M. Ghaffari, K. Nowicki and M. Thorup,
+\href{https://doi.org/10.1137/1.9781611975994.77}{Faster algorithms for
+edge connectivity via random $2$-out contractions},
+Proc. 2020 ACM--SIAM Symposium on Discrete Algorithms, SIAM,
+2020, 1260--1279.
+\bibitem{KT} V. Kiss and L. T\'othm\'er\'esz,
+Chip-firing games on Eulerian digraphs and NP-hardness of computing
+the rank of a divisor on a graph,
+\href{https://doi.org/10.1016/j.dam.2015.04.030}{Discrete Appl. Math.
+193 (2015), 48--56}.
+\bibitem{Mason} R. C. Mason,
+\href{https://doi.org/10.1016/0022-314X(86)90069-7}{Norm form equations I},
+J. Number Theory 22 (1986), 190--207.
+\bibitem{UV} N. Ueffing and L. Volkmann,
+\href{https://combinatorialpress.com/ars-articles/volume-066-ars-articles/restricted-edge-connectivity-and-minimum-edge-degree/}{Restricted edge-connectivity and minimum edge-degree},
+Ars Combin. 66 (2003), 193--203.
+\bibitem{Zi} V. Ziegler,
+\href{https://doi.org/10.5802/jtnb.587}{Thomas' conjecture over function fields},
+J. Th\'eor. Nombres Bordeaux 19 (2007), 289--309.
+\bibitem{ZiHigher} V. Ziegler,
+\href{https://doi.org/10.1216/RMJ-2010-40-2-723}{On Thue equations of
+splitting type over function fields},
+Rocky Mountain J. Math. 40 (2010), 723--747.
+\bibitem{Binary} \emph{The degree spectrum of primitive values
+after polynomial substitution}, related manuscript, Sect.~2 and Sect.~5.
+\bibitem{Chains} \emph{The longest strict chain of primitive
+norm-degree spectra in split polynomial orders}, related manuscript,
+Sects.~1--3, 5 and 8.
+\bibitem{PB} \emph{Primitive norm degrees in a power basis
+after polynomial substitution}, related manuscript, Sects.~2--6.
+\bibitem{OneVal} \emph{Small norms and unit bases in split orders
+over a valued domain}, related manuscript, Sect.~2.
+\end{thebibliography}
+
+\end{document}
